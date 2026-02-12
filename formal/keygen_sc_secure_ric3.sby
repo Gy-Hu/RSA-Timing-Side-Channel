@@ -1,0 +1,23 @@
+[options]
+mode prove
+timeout 120
+expect pass,timeout
+aigsmt none
+
+[engines]
+aiger rIC3
+
+[script]
+read -formal keygen_sc_harness.sv
+read -formal Mult.v
+read -formal Divide.v
+read -formal gcd.v
+read -formal KeyGen.v
+prep -top keygen_sc_harness
+
+[files]
+keygen_sc_harness.sv formal/keygen_sc_harness.sv
+Mult.v verilog/secure_modules/Mult.v
+Divide.v verilog/secure_modules/Divide.v
+gcd.v verilog/secure_modules/gcd.v
+KeyGen.v verilog/secure_modules/KeyGen.v
